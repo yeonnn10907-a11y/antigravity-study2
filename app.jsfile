@@ -1,0 +1,874 @@
+/* ==========================================
+   기온별/스타일별 옷차림 매핑 데이터
+   ========================================== */
+const OUTFIT_DATABASE = {
+    // 28도 이상 (폭염/한여름)
+    temp28: {
+        rangeText: "28°C 이상 (한여름)",
+        casual: {
+            outer: "착용 불필요",
+            outerDesc: "너무 더운 날씨로 아우터가 필요하지 않습니다.",
+            top: "반팔 티셔츠, 린넨 셔츠, 나시",
+            topDesc: "땀 흡수가 잘 되고 통풍이 잘 되는 얇은 면이나 린넨 소재가 좋습니다.",
+            bottom: "반바지, 얇은 치마, 린넨 바지",
+            bottomDesc: "다리를 시원하게 노출하거나 통이 넓은 얇은 바지를 입으세요."
+        },
+        formal: {
+            outer: "얇은 반팔 자켓 (선택)",
+            outerDesc: "실내 에어컨 바람에 대비한 매우 얇은 가디건이나 여름용 자켓.",
+            top: "반팔 블라우스, 얇은 반팔 셔츠",
+            topDesc: "린넨이나 쿨맥스 소재의 깔끔한 반팔 셔츠/블라우스가 적당합니다.",
+            bottom: "여름용 슬랙스, 린넨 미디스커트",
+            bottomDesc: "통풍이 잘 되는 얇은 비즈니스용 긴바지나 치마를 매칭합니다."
+        },
+        sporty: {
+            outer: "착용 불필요",
+            outerDesc: "기온이 높아 아우터 없이 가벼운 러닝 스타일이 좋습니다.",
+            top: "기능성 민소매, 쿨링 반팔 티",
+            topDesc: "땀 배출과 건조가 빠른 드라이핏 등 기능성 의류를 권장합니다.",
+            bottom: "러닝 쇼츠, 바이커 쇼츠",
+            bottomDesc: "활동성이 뛰어나고 바람이 잘 통하는 짧은 운동용 하의를 입습니다."
+        }
+    },
+    // 23도 ~ 27도
+    temp23: {
+        rangeText: "23°C ~ 27°C (초여름/늦봄)",
+        casual: {
+            outer: "가벼운 셔츠 아우터 (선택)",
+            outerDesc: "아침저녁 쌀쌀할 수 있으니 얇은 셔츠를 걸쳐도 좋습니다.",
+            top: "반팔 티셔츠, 얇은 긴팔 카라티",
+            topDesc: "단독으로 입기 딱 좋은 기온입니다. 면 티셔츠가 가장 무난합니다.",
+            bottom: "면바지, 청바지, 반바지",
+            bottomDesc: "어떤 하의든 잘 어울리는 날씨입니다. 얇은 데님이나 치노 팬츠를 추천합니다."
+        },
+        formal: {
+            outer: "린넨 자켓, 가벼운 가디건",
+            outerDesc: "출퇴근용으로 걸치기 좋은 가벼운 서머 자켓을 추천합니다.",
+            top: "반팔 셔츠, 7부 블라우스",
+            topDesc: "단정하고 깔끔한 실루엣의 얇은 셔츠나 블라우스가 어울립니다.",
+            bottom: "여름용 슬랙스, 치노 팬츠",
+            bottomDesc: "발목이 살짝 드러나는 얇은 두께감의 슬랙스가 쾌적합니다."
+        },
+        sporty: {
+            outer: "얇은 바람막이 (선택)",
+            outerDesc: "가벼운 에어로 레디 바람막이를 필요에 따라 준비합니다.",
+            top: "기능성 반팔 티셔츠",
+            topDesc: "통기성이 좋은 메쉬 배색의 스포츠 티셔츠를 추천합니다.",
+            bottom: "트레이닝 쇼츠, 얇은 조거팬츠",
+            bottomDesc: "가벼운 조깅이나 야외 활동에 어울리는 조거팬츠나 긴바지가 좋습니다."
+        }
+    },
+    // 20도 ~ 22도
+    temp20: {
+        rangeText: "20°C ~ 22°C (완연한 봄/가을)",
+        casual: {
+            outer: "얇은 가디건, 셔츠 자켓",
+            outerDesc: "입고 벗기 편한 얇은 니트 가디건이나 셔츠 룸을 준비하세요.",
+            top: "긴팔 티셔츠, 얇은 니트, 맨투맨",
+            topDesc: "얇은 긴팔이나 맨투맨 하나만 입기 가장 쾌적한 기온입니다.",
+            bottom: "청바지, 면바지, 슬랙스",
+            bottomDesc: "사계절용 청바지나 면바지 등 캐주얼한 긴바지가 잘 맞습니다."
+        },
+        formal: {
+            outer: "트렌치 코트, 봄/가을 자켓",
+            outerDesc: "적당한 두께의 비즈니스 자켓이나 가벼운 트렌치 코트를 권장합니다.",
+            top: "긴팔 셔츠, 실크 블라우스",
+            topDesc: "긴팔 셔츠에 타이를 매거나, 우아한 실크 블라우스 단독 매칭이 예쁩니다.",
+            bottom: "슬랙스, H라인 스커트",
+            bottomDesc: "단정한 핏의 정장 바지나 무릎 길이의 스커트가 조화를 이룹니다."
+        },
+        sporty: {
+            outer: "트레이닝 자켓, 바람막이",
+            outerDesc: "체온을 유지해 주는 적당한 두께의 트레이닝 집업을 입습니다.",
+            top: "긴팔 기능성 티셔츠",
+            topDesc: "피부에 붙지 않는 쾌적한 핏의 긴팔 스포츠 언더웨어가 좋습니다.",
+            bottom: "트레이닝 팬츠, 조거팬츠",
+            bottomDesc: "신축성이 뛰어난 스판 재질의 긴바지를 선택하세요."
+        }
+    },
+    // 17도 ~ 19도
+    temp17: {
+        rangeText: "17°C ~ 19°C (쌀쌀해지는 봄/가을)",
+        casual: {
+            outer: "가디건, 후드집업, 청자켓",
+            outerDesc: "바람이 차가워질 수 있어 도톰한 가디건이나 후드집업을 겹쳐 입습니다.",
+            top: "맨투맨, 후드티, 두꺼운 셔츠",
+            topDesc: "기모가 없는 기본 맨투맨이나 후드티가 활기찬 느낌을 줍니다.",
+            bottom: "청바지, 면바지, 카고 팬츠",
+            bottomDesc: "바람을 막아줄 튼튼한 직조의 데님이나 면바지가 좋습니다."
+        },
+        formal: {
+            outer: "블레이저 자켓, 트렌치코트",
+            outerDesc: "격식 있는 블레이저 자켓이나 클래식한 트렌치코트를 추천합니다.",
+            top: "옥스퍼드 셔츠, 니트 베스트",
+            topDesc: "셔츠 위에 니트 조끼를 레이어드하여 보온성과 멋을 동시에 잡습니다.",
+            bottom: "도톰한 슬랙스, 플리츠 스커트",
+            bottomDesc: "바람이 통하지 않는 다소 두께감 있는 정장 바지가 좋습니다."
+        },
+        sporty: {
+            outer: "후드 집업, 바람막이 자켓",
+            outerDesc: "웜업용 윈드브레이커나 아디다스 파이어버드 같은 클래식 자켓.",
+            top: "맨투맨, 기능성 긴팔 티",
+            topDesc: "움직임이 편하고 땀 흡수가 잘 되는 맨투맨을 매치합니다.",
+            bottom: "조거팬츠, 트랙팬츠",
+            bottomDesc: "바람막이와 세트인 트랙팬츠나 도톰한 조거팬츠가 편합니다."
+        }
+    },
+    // 12도 ~ 16도
+    temp12: {
+        rangeText: "12°C ~ 16°C (선선한 봄/가을 환절기)",
+        casual: {
+            outer: "자켓, 야상, 청자켓, 가죽 자켓",
+            outerDesc: "본격적인 아우터 계절입니다. 데님 자켓이나 블루종, 가죽 자켓이 딱입니다.",
+            top: "니트, 맨투맨, 셔츠 레이어드",
+            topDesc: "도톰한 니트나 셔츠 위에 니트를 겹쳐 입는 스타일을 추천합니다.",
+            bottom: "청바지, 도톰한 면바지",
+            bottomDesc: "찬 공기를 막을 수 있는 어두운 톤의 청바지나 면바지."
+        },
+        formal: {
+            outer: "트렌치코트, 자켓, 모직 울베스트",
+            outerDesc: "바람막이 안감이 들어간 트렌치코트나 울 혼방 자켓을 걸칩니다.",
+            top: "셔츠와 가디건, 도톰한 블라우스",
+            topDesc: "드레스 셔츠 위에 가디건을 레이어드하여 댄디하게 스타일링합니다.",
+            bottom: "모직 슬랙스, 롱스커트",
+            bottomDesc: "울이 함유된 겨울용 슬랙스나 롱스커트에 스타킹을 매칭합니다."
+        },
+        sporty: {
+            outer: "두꺼운 바람막이, 아노락 자켓",
+            outerDesc: "생활 방수 기능이 있고 내부 레이어가 있는 두터운 바람막이.",
+            top: "기모 후드티, 긴팔 스포츠 웨어",
+            topDesc: "가벼운 기모 가공이 들어간 후드티셔츠로 체온을 가둡니다.",
+            bottom: "기모 조거팬츠, 도톰한 트랙팬츠",
+            bottomDesc: "안감이 부드럽고 따뜻한 스포츠 조거팬츠를 입으세요."
+        }
+    },
+    // 9도 ~ 11도
+    temp9: {
+        rangeText: "9°C ~ 11°C (초겨울/늦가을)",
+        casual: {
+            outer: "트렌치코트, 퀼팅 자켓, 야상 자켓",
+            outerDesc: "누빔 안감이 있는 야상이나 가벼운 패딩 조끼, 퀼팅 자켓을 추천합니다.",
+            top: "기모 맨투맨, 두꺼운 니트",
+            topDesc: "목을 약간 덮는 모크넥 니트나 따뜻한 기모 맨투맨이 좋습니다.",
+            bottom: "청바지, 기모 면바지, 골덴 바지",
+            bottomDesc: "바람을 확실히 막아줄 두꺼운 청바지나 코듀로이(골덴) 바지를 입습니다."
+        },
+        formal: {
+            outer: "핸드메이드 코트, 울 자켓",
+            outerDesc: "가벼운 울 코트(핸드메이드)나 도톰한 헤링본 자켓이 어울립니다.",
+            top: "목폴라 니트, 셔츠+니트 레이어드",
+            topDesc: "얇은 목폴라 니트 단독 혹은 셔츠와 라운드넥 니트를 레이어드합니다.",
+            bottom: "울 정장바지, 도톰한 스커트",
+            bottomDesc: "모직 원단의 정장 슬랙스나 기모 스타킹과 매칭한 스커트."
+        },
+        sporty: {
+            outer: "플리스 자켓(뽀글이), 패딩 베스트",
+            outerDesc: "보온성이 우수한 플리스 집업이나 패딩 조끼를 아우터로 활용합니다.",
+            top: "기모 후드티, 하프집업 니트",
+            topDesc: "목을 감싸 체온을 올릴 수 있는 하프집업 스포츠웨어를 추천합니다.",
+            bottom: "기모 트레이닝 팬츠",
+            bottomDesc: "방풍 처리가 된 트레이닝 바지나 기모 트랙 팬츠를 선택합니다."
+        }
+    },
+    // 5도 ~ 8도
+    temp5: {
+        rangeText: "5°C ~ 8°C (겨울의 시작)",
+        casual: {
+            outer: "코트, 가죽 자켓, 경량 패딩",
+            outerDesc: "두꺼운 울 코트나 가죽 무스탕, 가벼운 다운 자켓을 매칭합니다.",
+            top: "두꺼운 니트, 폴라티, 히트텍 필수",
+            topDesc: "이너웨어로 발열 내의(히트텍)를 입고 그 위에 두꺼운 울 니트를 입습니다.",
+            bottom: "기모 청바지, 코듀로이 바지",
+            bottomDesc: "하체 보온을 위해 안감에 기모 처리가 된 팬츠를 적극 추천합니다."
+        },
+        formal: {
+            outer: "울 코트, 체스터필드 코트",
+            outerDesc: "포멀한 핏의 두터운 더블 울 코트나 체스터필드 코트를 입습니다.",
+            top: "캐시미어 니트, 셔츠+타이+니트",
+            topDesc: "가볍고 따뜻한 캐시미어 목폴라 니트나 정장 셔츠 레이어드를 추천합니다.",
+            bottom: "모직 슬랙스, 타이즈+모직스커트",
+            bottomDesc: "울 함유량이 높은 모직 슬랙스를 착용하여 격식과 온도를 모두 지킵니다."
+        },
+        sporty: {
+            outer: "경량 다운 패딩 자켓, 헤비 플리스",
+            outerDesc: "찬바람을 차단하는 경량 구스다운 자켓이나 두꺼운 보아 플리스 자켓.",
+            top: "기모 긴팔 스포츠 셔츠, 터틀넥",
+            topDesc: "목을 덮고 안감이 보송보송한 기능성 웜 이너를 착용합니다.",
+            bottom: "방풍 트레이닝 바지, 기모 조거",
+            bottomDesc: "겨울 야외 러닝용 방풍 필름이 들어간 스포츠 롱팬츠."
+        }
+    },
+    // 4도 이하
+    temp4: {
+        rangeText: "4°C 이하 (한겨울)",
+        casual: {
+            outer: "롱패딩, 숏패딩, 두꺼운 무스탕",
+            outerDesc: "체온 보호가 최우선입니다. 보온성이 뛰어난 롱패딩이나 다운 점퍼를 입으세요.",
+            top: "두꺼운 니트, 기모 후드, 방한 내의 필수",
+            topDesc: "내의(히트텍) + 셔츠 + 두꺼운 스웨터 등 3중 레이어드로 방한에 힘쓰세요.",
+            bottom: "방한 기모 청바지, 기모 조거팬츠",
+            bottomDesc: "도톰한 기모 팬츠와 필요시 내복(타이즈)을 껴입어 하체를 따뜻하게 지킵니다."
+        },
+        formal: {
+            outer: "두꺼운 캐시미어/울 코트, 패딩 코트",
+            outerDesc: "누빔 안감이 들어간 모직 코트나 패딩 디테일의 비즈니스 아우터.",
+            top: "터틀넥 니트, 가디건+셔츠 레이어드",
+            topDesc: "목을 따뜻하게 감싸주는 단정한 터틀넥 니트와 재킷의 조화를 이룹니다.",
+            bottom: "두꺼운 방한 정장 바지",
+            bottomDesc: "안감이 기모나 융으로 된 겨울 정장용 방한 슬랙스를 추천합니다."
+        },
+        sporty: {
+            outer: "윈터 헤비 다운 패딩, 벤치 코트",
+            outerDesc: "스포츠 브랜드의 헤비 롱다운 패딩을 착용하여 완벽 방한합니다.",
+            top: "발열 컴프레션 상의, 기모 아노락",
+            topDesc: "운동 전후 체온 급하강을 막기 위한 발열 컴프레션 웨어와 후드집업.",
+            bottom: "윈드 스토퍼 트레이닝 팬츠, 언더 레이어",
+            bottomDesc: "하의 내부에 스포츠 타이즈를 받쳐 입고 방풍 바지를 덧입습니다."
+        }
+    }
+};
+
+/* ==========================================
+   어플리케이션 상태 관리 (State)
+   ========================================== */
+const state = {
+    isSimulationMode: false,
+    apiKey: '07667dd1dee37d95f03274f51da7d33e',
+    currentLat: null,
+    currentLon: null,
+    // 날씨 상태 변수
+    weather: {
+        temp: 22,
+        minTemp: 16,
+        maxTemp: 26,
+        status: 'clear', // clear, clouds, rain, snow, windy
+        location: '서울특별시 (시뮬레이션)',
+        rainPop: 10,
+        tempDiff: 10
+    },
+    currentStyle: 'casual' // casual, formal, sporty
+};
+
+/* ==========================================
+   DOM 엘리먼트 캐싱 (초기화 함수를 통해 매핑)
+   ========================================== */
+const dom = {};
+
+function initDomElements() {
+    // Mode UI
+    dom.modeToggle = document.getElementById('modeToggle');
+    dom.toggleStatus = document.getElementById('toggleStatus');
+    dom.weatherModeBadge = document.getElementById('weatherModeBadge');
+
+    // Control panels
+    dom.simulatorPanel = document.getElementById('simulatorPanel');
+    dom.apiPanel = document.getElementById('apiPanel');
+
+    // Simulator inputs
+    dom.sliderTemp = document.getElementById('sliderTemp');
+    dom.sliderTempVal = document.getElementById('sliderTempVal');
+    dom.inputMinTemp = document.getElementById('inputMinTemp');
+    dom.inputMaxTemp = document.getElementById('inputMaxTemp');
+    dom.selectWeather = document.getElementById('selectWeather');
+
+    // API inputs
+    dom.inputApiKey = document.getElementById('inputApiKey');
+    dom.btnSaveApiKey = document.getElementById('btnSaveApiKey');
+    dom.apiStatusDot = document.getElementById('apiStatusDot');
+    dom.apiStatusText = document.getElementById('apiStatusText');
+    dom.btnSearchCity = document.getElementById('btnSearchCity');
+    dom.btnRefreshGPS = document.getElementById('btnRefreshGPS');
+
+    // Weather Display
+    dom.currentLocation = document.getElementById('currentLocation');
+    dom.weatherIconContainer = document.getElementById('weatherIconContainer');
+    dom.currentTemp = document.getElementById('currentTemp');
+    dom.weatherStatusText = document.getElementById('weatherStatusText');
+    dom.maxTemp = document.getElementById('maxTemp');
+    dom.minTemp = document.getElementById('minTemp');
+    dom.tempDiff = document.getElementById('tempDiff');
+    dom.rainPop = document.getElementById('rainPop');
+
+    // Warning Banner
+    dom.warningBanner = document.getElementById('warningBanner');
+    dom.warningTitle = document.getElementById('warningTitle');
+    dom.warningMessage = document.getElementById('warningMessage');
+
+    // Recommendation UI
+    dom.tempRangeBadge = document.getElementById('tempRangeBadge');
+    dom.styleTabs = document.querySelectorAll('.style-tab');
+    dom.outerItem = document.getElementById('outerItem');
+    dom.outerDesc = document.getElementById('outerDesc');
+    dom.topItem = document.getElementById('topItem');
+    dom.topDesc = document.getElementById('topDesc');
+    dom.bottomItem = document.getElementById('bottomItem');
+    dom.bottomDesc = document.getElementById('bottomDesc');
+    dom.accItem = document.getElementById('accItem');
+    dom.accDesc = document.getElementById('accDesc');
+    dom.cardOuter = document.getElementById('cardOuter');
+    dom.cardAcc = document.getElementById('cardAcc');
+
+    // Modal Elements
+    dom.cityModal = document.getElementById('cityModal');
+    dom.btnCloseModal = document.getElementById('btnCloseModal');
+    dom.inputCityName = document.getElementById('inputCityName');
+    dom.btnExecuteSearch = document.getElementById('btnExecuteSearch');
+    dom.searchResultBox = document.getElementById('searchResultBox');
+    dom.resultCityName = document.getElementById('resultCityName');
+    dom.resultTemp = document.getElementById('resultTemp');
+    dom.btnApplyCity = document.getElementById('btnApplyCity');
+    dom.searchErrorBox = document.getElementById('searchErrorBox');
+}
+
+/* ==========================================
+   Helper Functions (날씨 변환 및 기온 구간 결정)
+   ========================================== */
+
+// 1. 기온 값을 바탕으로 OUTFIT_DATABASE의 구간 키 검색
+function getTempRangeKey(temp) {
+    if (temp >= 28) return 'temp28';
+    if (temp >= 23) return 'temp23';
+    if (temp >= 20) return 'temp20';
+    if (temp >= 17) return 'temp17';
+    if (temp >= 12) return 'temp12';
+    if (temp >= 9) return 'temp9';
+    if (temp >= 5) return 'temp5';
+    return 'temp4';
+}
+
+// 2. 날씨 상태에 매칭되는 Lucide 아이콘 태그 반환
+function getWeatherIconHTML(status, isLarge = false) {
+    const sizeClass = isLarge ? 'style="width: 4.5rem; height: 4.5rem;"' : '';
+    let iconName = 'sun';
+    let animationClass = '';
+
+    switch (status.toLowerCase()) {
+        case 'clear':
+            iconName = 'sun';
+            animationClass = 'animate-spin-slow';
+            break;
+        case 'clouds':
+            iconName = 'cloud';
+            break;
+        case 'rain':
+            iconName = 'cloud-rain';
+            break;
+        case 'snow':
+            iconName = 'cloud-snow';
+            break;
+        case 'windy':
+            iconName = 'wind';
+            break;
+        default:
+            iconName = 'sun';
+    }
+
+    return `<i data-lucide="${iconName}" class="${animationClass}" ${sizeClass}></i>`;
+}
+
+// 3. 날씨 상태 번역
+function getWeatherStatusKo(status) {
+    const dict = {
+        clear: '맑음',
+        clouds: '흐림',
+        rain: '비',
+        snow: '눈',
+        windy: '강풍'
+    };
+    return dict[status.toLowerCase()] || '맑음';
+}
+
+/* ==========================================
+   Core Logic: 옷차림 매칭 및 렌더링
+   ========================================== */
+
+// 화면 데이터 동기화 및 렌더링
+function render() {
+    const w = state.weather;
+
+    // 1. 날씨 기본 정보 갱신
+    dom.currentLocation.textContent = w.location;
+    dom.currentTemp.textContent = Math.round(w.temp);
+    dom.weatherStatusText.textContent = getWeatherStatusKo(w.status);
+    dom.maxTemp.textContent = `${Math.round(w.maxTemp)}°C`;
+    dom.minTemp.textContent = `${Math.round(w.minTemp)}°C`;
+    
+    // 일교차 연산 및 경고 스타일링
+    w.tempDiff = Math.abs(w.maxTemp - w.minTemp);
+    dom.tempDiff.textContent = `${w.tempDiff}°C`;
+    if (w.tempDiff >= 10) {
+        dom.tempDiff.className = 'value warning-highlight';
+    } else {
+        dom.tempDiff.className = 'value';
+    }
+
+    dom.rainPop.textContent = `${w.rainPop}%`;
+
+    // 날씨 대형 아이콘 적용
+    dom.weatherIconContainer.innerHTML = getWeatherIconHTML(w.status, true);
+
+    // 2. 특이조건 판별 및 알림 텍스트 구성 (핵심기능 2)
+    let warningShow = false;
+    let warningTitleText = "";
+    let warningMsgText = "";
+    let dangerStyle = false;
+
+    // 조건 우선순위: 한파/폭염 > 눈/비 > 일교차
+    if (w.temp <= -5) {
+        warningShow = true;
+        warningTitleText = "한파 주의보 경보";
+        warningMsgText = "기온이 매우 낮습니다. 동파 위험에 유의하시고 귀마개, 장갑 등 강력한 방한 대책을 갖추세요.";
+        dangerStyle = true;
+    } else if (w.temp >= 33) {
+        warningShow = true;
+        warningTitleText = "폭염 경보 활성화";
+        warningMsgText = "낮 최고 기온이 33°C를 초과하여 매우 덥습니다. 자외선 차단제를 바르고 양산이나 모자를 준비하여 수분을 섭취하세요.";
+        dangerStyle = true;
+    } else if (w.status === 'snow') {
+        warningShow = true;
+        warningTitleText = "눈/빙판길 주의";
+        warningMsgText = "밖에 눈이 오고 있습니다. 길이 미끄러울 수 있으니 접지력이 좋은 신발을 신고 외출해 주세요.";
+    } else if (w.status === 'rain' || w.rainPop >= 60) {
+        warningShow = true;
+        warningTitleText = "강우 예보 활성화";
+        warningMsgText = "비가 오고 있거나 올 확률이 매우 높습니다. 외출 시 튼튼한 우산을 반드시 챙기세요!";
+    } else if (w.status === 'windy') {
+        warningShow = true;
+        warningTitleText = "강풍 주의 경고";
+        warningMsgText = "체감 온도가 더 낮아질 수 있습니다. 후드나 모자가 달린 겉옷을 입고 소지품 분실에 유의하세요.";
+    } else if (w.tempDiff >= 10) {
+        warningShow = true;
+        warningTitleText = "일교차 주의 경고";
+        warningMsgText = `오늘 일교차가 ${w.tempDiff}°C로 매우 큽니다. 낮에는 더워도 아침저녁은 매우 쌀쌀하니 부피가 작고 입고 벗기 편한 겉옷을 가방에 꼭 챙기세요!`;
+    }
+
+    if (warningShow) {
+        dom.warningTitle.textContent = warningTitleText;
+        dom.warningMessage.textContent = warningMsgText;
+        dom.warningBanner.classList.remove('hidden');
+        if (dangerStyle) {
+            dom.warningBanner.classList.add('danger-mode');
+        } else {
+            dom.warningBanner.classList.remove('danger-mode');
+        }
+    } else {
+        dom.warningBanner.classList.add('hidden');
+    }
+
+    // 3. 기온 구간 매칭 및 스타일 추천 렌더링
+    const rangeKey = getTempRangeKey(w.temp);
+    const rangeData = OUTFIT_DATABASE[rangeKey];
+    dom.tempRangeBadge.textContent = rangeData.rangeText;
+
+    const styleData = rangeData[state.currentStyle];
+
+    // 의상 텍스트 주입
+    dom.topItem.textContent = styleData.top;
+    dom.topDesc.textContent = styleData.topDesc;
+    dom.bottomItem.textContent = styleData.bottom;
+    dom.bottomDesc.textContent = styleData.bottomDesc;
+
+    // 아우터 처리 (아우터 착용이 필요 없는 구간의 경우 카드를 시각적으로 줄이거나 알맞은 UI 처리)
+    if (styleData.outer === "착용 불필요") {
+        dom.cardOuter.classList.add('hidden');
+    } else {
+        dom.cardOuter.classList.remove('hidden');
+        dom.outerItem.textContent = styleData.outer;
+        dom.outerDesc.textContent = styleData.outerDesc;
+    }
+
+    // 악세사리 동적 변경 (특이조건 연동)
+    dom.cardAcc.classList.remove('hidden');
+    if (w.status === 'rain' || w.rainPop >= 50) {
+        dom.cardAcc.querySelector('.card-icon').innerHTML = '<i data-lucide="umbrella"></i>';
+        dom.accItem.textContent = "접이식/장우산";
+        dom.accDesc.textContent = "비 소식이 있으므로 튼튼한 우산이 필수입니다.";
+    } else if (w.status === 'snow') {
+        dom.cardAcc.querySelector('.card-icon').innerHTML = '<i data-lucide="footprints"></i>';
+        dom.accItem.textContent = "방수 부츠 / 장갑";
+        dom.accDesc.textContent = "눈길을 대비해 따뜻한 신발과 장갑을 지참하세요.";
+    } else if (w.temp <= 5) {
+        dom.cardAcc.querySelector('.card-icon').innerHTML = '<i data-lucide="flame"></i>';
+        dom.accItem.textContent = "방한 장갑 / 목도리";
+        dom.accDesc.textContent = "목과 손을 감싸는 것만으로도 체감 온도를 3도 이상 높일 수 있습니다.";
+    } else if (w.temp >= 30) {
+        dom.cardAcc.querySelector('.card-icon').innerHTML = '<i data-lucide="glasses"></i>';
+        dom.accItem.textContent = "선글라스 / 양산 / 텀블러";
+        dom.accDesc.textContent = "강한 자외선을 막고 차가운 물을 챙기세요.";
+    } else if (w.tempDiff >= 10) {
+        dom.cardAcc.querySelector('.card-icon').innerHTML = '<i data-lucide="shopping-bag"></i>';
+        dom.accItem.textContent = "가벼운 숄더백 / 에코백";
+        dom.accDesc.textContent = "낮에 기온이 올랐을 때 겉옷을 보관할 수 있는 가방을 챙기세요.";
+    } else {
+        // 평이한 날씨
+        dom.cardAcc.querySelector('.card-icon').innerHTML = '<i data-lucide="smile"></i>';
+        dom.accItem.textContent = "가벼운 스니커즈";
+        dom.accDesc.textContent = "활동하기 매우 좋은 날씨입니다. 편안한 신발을 신고 산책해 보세요.";
+    }
+
+    // Lucide Icon 렌더링 호출 (동적으로 변경된 SVG 아이콘을 실제 드로잉 처리)
+    if (typeof lucide !== 'undefined') {
+        try {
+            lucide.createIcons();
+        } catch (e) {
+            console.error("Lucide 아이콘 변환 중 에러 발생:", e);
+        }
+    } else {
+        console.warn("Lucide Icons 라이브러리가 로드되지 않았습니다.");
+    }
+}
+
+/* ==========================================
+   실시간 API 연동 로직
+   ========================================== */
+
+// 1. 로컬스토리지에서 API 키 불러오기
+function loadSavedApiKey() {
+    try {
+        const saved = localStorage.getItem('owm_api_key');
+        if (saved) {
+            state.apiKey = saved;
+            dom.inputApiKey.value = saved;
+            updateApiStatusUI(true, 'API 키 등록 완료 (실시간 연동 준비)');
+        } else {
+            updateApiStatusUI(false, 'API 키 미등록 (Mock 날씨 제공)');
+        }
+    } catch (e) {
+        console.warn("로컬스토리지 접근이 제한되었습니다:", e);
+        updateApiStatusUI(false, '로컬스토리지 사용 불가 (가상 데이터)');
+    }
+}
+
+// API 상태 UI 갱신
+function updateApiStatusUI(isValid, message) {
+    if (isValid) {
+        dom.apiStatusDot.className = 'api-dot green';
+        dom.apiStatusText.textContent = message;
+    } else {
+        dom.apiStatusDot.className = 'api-dot red';
+        dom.apiStatusText.textContent = message;
+    }
+}
+
+// 2. GPS 위치를 이용한 날씨 데이터 획득
+async function fetchWeatherByGPS() {
+    if (!navigator.geolocation) {
+        alert("이 브라우저는 위치 정보(GPS)를 지원하지 않습니다.");
+        return;
+    }
+
+    dom.currentLocation.textContent = "GPS 신호 탐색 중...";
+
+    navigator.geolocation.getCurrentPosition(
+        async (position) => {
+            state.currentLat = position.coords.latitude;
+            state.currentLon = position.coords.longitude;
+            
+            if (state.apiKey) {
+                await fetchWeatherData(state.currentLat, state.currentLon);
+            } else {
+                // API 키가 없을 땐 Mock 데이터로 갱신 (사용자 현재 위치 기반 가짜 날씨)
+                state.weather.location = `내 위치 (Mock)`;
+                state.weather.temp = 24;
+                state.weather.maxTemp = 28;
+                state.weather.minTemp = 18;
+                state.weather.status = 'clear';
+                state.weather.rainPop = 10;
+                render();
+                alert("API 키가 설정되지 않아 위치 좌표 기반의 임의 날씨 데이터를 설정했습니다. 실제 연동을 하려면 API 키를 설정해주세요.");
+            }
+        },
+        (error) => {
+            console.error(error);
+            dom.currentLocation.textContent = "GPS 권한 거부 또는 획득 실패";
+            alert("위치 정보를 가져올 수 없습니다. 권한이 거부되었거나 GPS 상태를 확인해주세요.");
+        }
+    );
+}
+
+// 3. OpenWeatherMap API 호출 실데이터 처리
+async function fetchWeatherData(lat, lon) {
+    if (!state.apiKey) return;
+
+    try {
+        // A. 현재 날씨 획득
+        const weatherUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${state.apiKey}&units=metric&lang=kr`;
+        const weatherRes = await fetch(weatherUrl);
+        
+        if (!weatherRes.ok) throw new Error("현재 날씨 데이터를 가져오는데 실패했습니다.");
+        const weatherData = await weatherRes.json();
+
+        // B. 당일 일교차 및 강수확률을 위한 5일 예보 획득
+        const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${state.apiKey}&units=metric&lang=kr`;
+        const forecastRes = await fetch(forecastUrl);
+        
+        let todayMax = weatherData.main.temp_max;
+        let todayMin = weatherData.main.temp_min;
+        let rainPopVal = 0;
+
+        if (forecastRes.ok) {
+            const forecastData = await forecastRes.json();
+            // 당일 기준(다음 24시간 동안)의 예보 데이터 파싱하여 최고/최저 및 최대 강수확률 계산
+            const dayForecasts = forecastData.list.slice(0, 8); // 3시간 * 8 = 24시간
+            const temps = dayForecasts.map(f => f.main.temp);
+            const pops = dayForecasts.map(f => f.pop || 0); // pop은 0~1 사이 값
+            
+            todayMax = Math.max(...temps, weatherData.main.temp_max);
+            todayMin = Math.min(...temps, weatherData.main.temp_min);
+            rainPopVal = Math.round(Math.max(...pops) * 100);
+        }
+
+        // C. 상태 데이터 주입
+        state.weather.temp = weatherData.main.temp;
+        state.weather.maxTemp = todayMax;
+        state.weather.minTemp = todayMin;
+        state.weather.location = `${weatherData.name}, ${weatherData.sys.country}`;
+        state.weather.rainPop = rainPopVal;
+
+        // OWM 날씨 ID 그룹 분석에 따른 상태 단순화 (clear, clouds, rain, snow, windy)
+        const id = weatherData.weather[0].id;
+        if (id >= 200 && id < 600) {
+            state.weather.status = 'rain';
+        } else if (id >= 600 && id < 700) {
+            state.weather.status = 'snow';
+        } else if (id === 800) {
+            state.weather.status = 'clear';
+        } else if (id > 800) {
+            state.weather.status = 'clouds';
+        } else {
+            state.weather.status = 'clear';
+        }
+
+        // 바람 세기가 8m/s 이상일 때 강풍으로 처리
+        if (weatherData.wind && weatherData.wind.speed > 8) {
+            state.weather.status = 'windy';
+        }
+
+        updateApiStatusUI(true, '실시간 API 데이터 로드 성공');
+        render();
+
+    } catch (err) {
+        console.error(err);
+        updateApiStatusUI(false, 'API 로드 실패 (키 오류 또는 네트워크 문제)');
+        alert("날씨 데이터를 가져오는 과정에서 오류가 발생했습니다. API 키를 재확인해주세요.");
+    }
+}
+
+// 4. 도시 이름 기반 검색 (모달창 실행용)
+async function fetchWeatherByCity(cityName) {
+    if (!state.apiKey) {
+        alert("도시 검색을 사용하려면 먼저 API Key를 등록하고 저장해야 합니다.");
+        return;
+    }
+
+    try {
+        const url = `https://api.openweathermap.org/data/2.5/weather?q=${cityName}&appid=${state.apiKey}&units=metric&lang=kr`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("도시를 찾을 수 없습니다.");
+        const data = await res.json();
+        
+        // 검색 성공 시 모달에 결과 출력
+        dom.searchErrorBox.classList.add('hidden');
+        dom.searchResultBox.classList.remove('hidden');
+        
+        dom.resultCityName.textContent = `${data.name}, ${data.sys.country}`;
+        dom.resultTemp.textContent = `${Math.round(data.main.temp)}°C (${data.weather[0].description})`;
+        
+        // 검색된 좌표 저장
+        dom.btnApplyCity.onclick = async () => {
+            state.currentLat = data.coord.lat;
+            state.currentLon = data.coord.lon;
+            await fetchWeatherData(state.currentLat, state.currentLon);
+            dom.cityModal.classList.add('hidden');
+        };
+
+    } catch (err) {
+        console.error(err);
+        dom.searchResultBox.classList.add('hidden');
+        dom.searchErrorBox.classList.remove('hidden');
+    }
+}
+
+/* ==========================================
+   이벤트 바인딩 및 보조 로직
+   ========================================== */
+
+function syncSimulatorValues() {
+    state.weather.temp = parseFloat(dom.sliderTemp.value);
+    state.weather.minTemp = parseFloat(dom.inputMinTemp.value);
+    state.weather.maxTemp = parseFloat(dom.inputMaxTemp.value);
+    state.weather.status = dom.selectWeather.value;
+    state.weather.location = "서울특별시 (시뮬레이션)";
+    
+    // 날씨 상태에 맞춰 모의 강수 확률 주입
+    if (state.weather.status === 'rain') {
+        state.weather.rainPop = 85;
+    } else if (state.weather.status === 'snow') {
+        state.weather.rainPop = 60;
+    } else if (state.weather.status === 'clouds') {
+        state.weather.rainPop = 30;
+    } else {
+        state.weather.rainPop = 10;
+    }
+
+    render();
+}
+
+function bindEvents() {
+    // 1. 모드 전환 토글 핸들러
+    dom.modeToggle.addEventListener('change', (e) => {
+        state.isSimulationMode = e.target.checked;
+        
+        if (state.isSimulationMode) {
+            dom.toggleStatus.textContent = '시뮬레이터';
+            dom.weatherModeBadge.textContent = '시뮬레이션 모드';
+            dom.weatherModeBadge.className = 'weather-mode-badge';
+            dom.simulatorPanel.classList.remove('hidden');
+            dom.apiPanel.classList.add('hidden');
+            
+            // 시뮬레이터 값 복원
+            syncSimulatorValues();
+        } else {
+            dom.toggleStatus.textContent = '실시간 API';
+            dom.weatherModeBadge.textContent = '실시간 API 모드';
+            dom.weatherModeBadge.className = 'weather-mode-badge api-active';
+            dom.simulatorPanel.classList.add('hidden');
+            dom.apiPanel.classList.remove('hidden');
+            
+            // API 연동 시작
+            if (state.apiKey) {
+                if (state.currentLat && state.currentLon) {
+                    fetchWeatherData(state.currentLat, state.currentLon);
+                } else {
+                    fetchWeatherByGPS();
+                }
+            } else {
+                alert("OpenWeatherMap API Key를 입력하면 실시간 날씨 데이터로 작동합니다. 현재는 Mock(가상) 데이터를 표시합니다.");
+                // 키가 없을 때는 가상 날씨 유지
+                state.weather.location = "대한민국 (Mock API 모드)";
+                render();
+            }
+        }
+    });
+
+    // 2. 시뮬레이터 기온 슬라이더 조작
+    dom.sliderTemp.addEventListener('input', (e) => {
+        const val = e.target.value;
+        dom.sliderTempVal.textContent = `${val}°C`;
+        
+        // 최고/최저 자동 보정
+        const currentVal = parseInt(val);
+        const minVal = currentVal - 5;
+        const maxVal = currentVal + 5;
+        
+        dom.inputMinTemp.value = minVal;
+        dom.inputMaxTemp.value = maxVal;
+        
+        syncSimulatorValues();
+    });
+
+    dom.inputMinTemp.addEventListener('change', syncSimulatorValues);
+    dom.inputMaxTemp.addEventListener('change', syncSimulatorValues);
+    dom.selectWeather.addEventListener('change', syncSimulatorValues);
+
+    // 3. 스타일 탭 전환 핸들러
+    dom.styleTabs.forEach(tab => {
+        tab.addEventListener('click', (e) => {
+            dom.styleTabs.forEach(t => t.classList.remove('active'));
+            e.target.classList.add('active');
+            state.currentStyle = e.target.dataset.style;
+            render();
+        });
+    });
+
+    // 4. API Key 저장 핸들러
+    dom.btnSaveApiKey.addEventListener('click', () => {
+        const key = dom.inputApiKey.value.trim();
+        if (key) {
+            state.apiKey = key;
+            try {
+                localStorage.setItem('owm_api_key', key);
+            } catch (e) {
+                console.warn("로컬스토리지 쓰기 제한:", e);
+            }
+            updateApiStatusUI(true, 'API 키 저장됨 (작동 대기)');
+            alert("API 키가 저장되었습니다. GPS 단추를 눌러 날씨를 수집하세요.");
+            
+            // 만약 실시간 모드 중이라면 바로 날씨 호출
+            if (!state.isSimulationMode) {
+                fetchWeatherByGPS();
+            }
+        } else {
+            state.apiKey = '';
+            try {
+                localStorage.removeItem('owm_api_key');
+            } catch (e) {
+                console.warn("로컬스토리지 삭제 제한:", e);
+            }
+            updateApiStatusUI(false, 'API 키가 삭제되었습니다.');
+        }
+    });
+
+    // 5. GPS 새로고침 핸들러
+    dom.btnRefreshGPS.addEventListener('click', () => {
+        fetchWeatherByGPS();
+    });
+
+    // 6. 도시 검색 모달 제어
+    dom.btnSearchCity.addEventListener('click', () => {
+        if (!state.apiKey) {
+            alert("도시 검색을 하려면 먼저 API Key가 필요합니다. 시뮬레이션 모드를 사용하거나 키를 등록해 주세요.");
+            return;
+        }
+        dom.cityModal.classList.remove('hidden');
+        dom.inputCityName.value = '';
+        dom.searchResultBox.classList.add('hidden');
+        dom.searchErrorBox.classList.add('hidden');
+    });
+
+    dom.btnCloseModal.addEventListener('click', () => {
+        dom.cityModal.classList.add('hidden');
+    });
+
+    // 바깥 영역 클릭 시 모달 닫기
+    window.addEventListener('click', (e) => {
+        if (e.target === dom.cityModal) {
+            dom.cityModal.classList.add('hidden');
+        }
+    });
+
+    dom.btnExecuteSearch.addEventListener('click', () => {
+        const val = dom.inputCityName.value.trim();
+        if (val) {
+            fetchWeatherByCity(val);
+        }
+    });
+
+    // Enter 검색 지원
+    dom.inputCityName.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            dom.btnExecuteSearch.click();
+        }
+    });
+}
+
+/* ==========================================
+   초기화 (Initialization)
+   ========================================== */
+function init() {
+    // 1. DOM 요소 바인딩
+    initDomElements();
+    
+    // 2. 이벤트 리스너 설정
+    bindEvents();
+    
+    // 3. API 키 로딩
+    loadSavedApiKey();
+    
+    // 4. 초기 렌더링 (시뮬레이터 모드 초기값 로드)
+    syncSimulatorValues();
+}
+
+// DOM 생성이 완료된 후 실행
+document.addEventListener('DOMContentLoaded', init);
+
